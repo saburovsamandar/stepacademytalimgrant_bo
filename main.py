@@ -43,11 +43,11 @@ async def send_admin_report_with_file(context: ContextTypes.DEFAULT_TYPE, user_i
 
     # --- ADMIN UCHUN XABAR MATNI (Caption) ---
     admin_caption = (
-        "--- 📄 **YANGI ARIZA KELDI** 📄 ---\n\n"
+        "--- 📄 **ARIZA KELDI** 📄 ---\n\n"
         f"👤 **F.I.O.:** {data.get('FIO', 'Noma\'lum')}\n"
         f"📞 **Telefon:** {data.get('Telefon raqami', 'Noma\'lum')}\n"
         f"🏠 **Manzil:** {data.get('Yashash manzili', 'Noma\'lum')}\n"
-        f"📜 **Hujjat turi:** **{data.get('Hujjat turi', 'Tanlanmadi')}**\n"
+        f"📜 **Hújjet túri:** **{data.get('Hujjat turi', 'Tanlanmadi')}**\n"
         f"📁 **Fayl turi:** {data.get('file_type', 'Noma\'lum')}"
     )
 
@@ -67,17 +67,17 @@ async def send_admin_report_with_file(context: ContextTypes.DEFAULT_TYPE, user_i
             else:
                 # Agar fayl turini aniqlay olmasak, matnni yuborish
                 await context.bot.send_message(chat_id=ADMIN_CHAT_ID,
-                                               text=admin_caption + "\n\n❌ **DIQQAT:** Fayl turi noto'g'ri bo'lgani uchun fayl biriktirilmadi.",
+                                               text=admin_caption + "\n\n❌ **DIQQAT:** Fayl túri nadurıs bolǵanı ushın fayl biriktirilmadi.",
                                                parse_mode='Markdown')
         else:
             # Agar fayl yuklanmagan bo'lsa, faqat matnni yuborish
             await context.bot.send_message(chat_id=ADMIN_CHAT_ID,
-                                           text=admin_caption + "\n\n❌ **DIQQAT:** Hujjat fayli yuklanmagan.",
+                                           text=admin_caption + "\n\n❌ **DIQQAT:** Hújjet faylı júklenbegen.",
                                            parse_mode='Markdown')
 
         return True
     except Exception as e:
-        logger.error(f"Admin xabarini yuborishda xato yuz berdi: {e}")
+        logger.error(f"Adminin xabarın jiberiwde qáte júz berdi: {e}")
         return False
 
 
@@ -86,8 +86,8 @@ async def send_admin_report_with_file(context: ContextTypes.DEFAULT_TYPE, user_i
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     """/start buyrug'i, F.I.O. ni so'raydi."""
     await update.message.reply_text(
-        "👋 Assalomu alaykum! Ariza to'ldirishni boshlaymiz.\n\n"
-        "1. Iltimos, **F.I.O.** (Familiya, Ism, Otasining ismi) ni to'liq kiriting:"
+        "👋 Assalawma aleykum! Arza toltırıwdı baslaymız.\n\n"
+        "1. Iltimas, **F.I.O.**  (Famılıya, At, Ákesiniń atı) ni tolıq kirgiziń:"
     )
     return FIO
 
@@ -98,7 +98,7 @@ async def get_fio(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     user_data[update.effective_user.id] = {'FIO': fio}
 
     await update.message.reply_text(
-        f"Rahmat. 2. Endi **Telefon nomeringizni** kiriting (Masalan: +998xxAAAAAAA):"
+        f"Raxmet. 2. Endi **Telefon nomerngizni** kirgiziń (Mısalı: +998xxAAAAAAA):"
     )
     return PHONE
 
@@ -185,7 +185,7 @@ async def get_document_upload(update: Update, context: ContextTypes.DEFAULT_TYPE
 
     else:
         # Noto'g'ri turdagi xabar kelsa
-        await update.message.reply_text("Iltimos, hujjatni rasm (*.jpg) yoki fayl (*.pdf, *.doc) shaklida yuboring.")
+        await update.message.reply_text("Iltimas, dokumentti súwret (*.jpg) yamasa fayl (*.pdf, *. doc) formasında jiberiń.")
         return DOCUMENT_UPLOAD
 
     # Fayl ma'lumotlarini saqlash
@@ -195,11 +195,11 @@ async def get_document_upload(update: Update, context: ContextTypes.DEFAULT_TYPE
     # Admin chatiga xabar va faylni yuborish
     if await send_admin_report_with_file(context, user_id):
         await update.message.reply_text(
-            f"✅ Tabriklaymiz! Barcha ma'lumotlar va hujjat ({file_type}) administratorga muvaffaqiyatli yuborildi. Rahmat!",
+            f"✅ Qutlıqlaymız! Barlıq maǵlıwmatlar hám hújjet ({file_type}) Admınıstratorga tabıslı jiberildi. Raxmet!",
         )
     else:
         await update.message.reply_text(
-            "Kechirasiz, ma'lumotlarni yuborishda xatolik yuz berdi. Iltimos, /start buyrug'i bilan qayta urinib ko'ring.",
+            "Keshirersiz, maǵlıwmatlardı jiberiwde qátelik júz berdi. Iltimas, /start buyrıǵı menen qayta urınıp kóriń.",
         )
 
     # Suhbatni tugatish va ma'lumotlarni tozalash
@@ -213,7 +213,7 @@ async def cancel(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     if user_id in user_data:
         del user_data[user_id]
 
-    await update.message.reply_text('Ariza to\'ldirish bekor qilindi. Boshlash uchun /start buyrug\'ini yuboring.')
+    await update.message.reply_text('Arza toltırıw biykar etildi. Baslaw ushın /start buyrıǵın jiberiń.')
     return ConversationHandler.END
 
 
@@ -243,7 +243,7 @@ def main() -> None:
     )
 
     application.add_handler(conv_handler)
-    logger.info("Bot ishga tushirildi.")
+    logger.info("Bot jumısqa túsirildi.")
     application.run_polling(allowed_updates=Update.ALL_TYPES)
 
 
